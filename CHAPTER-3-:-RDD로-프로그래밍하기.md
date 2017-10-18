@@ -21,4 +21,10 @@
 > scala> lines.first     
 > res5: String = pandas
 
-
+### RDD 연산
+* 트랜스포메이션과 액션을 지원하며 RDD 반환할 경우 트랜스포메이션이고 그 외 다른 데이터 타입을 반환하다.     
+ * * 트랜스포메이션 : 새로운 RDD를 만들어 돌려주는 연산 방식    
+> inputRDD --- filter ---> errorsRDD ------ union ---> badLinesRDD (총 4개의 RDD가 생성됨)      
+>          --- filter ---> warningsRDD ---- union --->  
+> filter, union은 입력할 수 있는 RDD 개수가 다르지만 새로운 RDD를 생성한다. RDD 개수는 제한없이 입력할 수 있다.          
+ * * 액션 : 
