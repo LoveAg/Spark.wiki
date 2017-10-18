@@ -53,4 +53,7 @@
          - union 연산 : 양쪽의 데이터를 합해서 되돌려 주며 중복을 유지한다.     
          - intersection : 양쪽 RDD에 동시에 존재하는 요소만 되돌려 준다.   
          - intersect : 다른 RDD를 인자로 받아 첫 번째 RDD의 항목 중 두 번째 RDD에 잇는 항목을 제외한 항목들을 가진 RDD를 되돌려 준다.     
-         - cartesian : 두 RDD의 카테시안 곱
+         - cartesian : 두 RDD의 카테시안 곱    
+* * 액션 : reduce, fold   
+         - reduce : 인자로 두 개의 데이털르 합쳐 같은 타입 데이터 하나를 반환한다. RDD의 총합을 세거나 개수를 세거나 집계 연산을 수행할 수 있다.     
+         - fold : 
