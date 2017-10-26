@@ -17,7 +17,7 @@
 `scala> pairs1.mapValues(x => (x, 1)).reduceByKey((x,y)=>(x._1+y._1, x._2+y._2)).take(10)`
 `res16: Array[(String, (Int, Int))] = Array((long,(1,1)), (coffee,(2,2)), (holden,(1,1)), (likes,(2,2)), (panda,(1,1)), (strings,(1,1)), (and,(1,1)))`
 - foldByKey      
-- combineByKey : 다른 결과 타입을 써서 동일 키의 값들을 합친다.   
+- combineByKey : 다른 결과 타입을 써서 동일 키의 값들을 합친다.(pdf 페이지 91 이미지 참고)   
 
 ### 병렬화 수준 최적화
 - 모든 RDD는 고정된 개수의 파티션을 갖고 있으며 이것이 RDD에서 연산이 처리될 때 동시 작업의 수준을 결정하게 된다.    
