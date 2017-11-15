@@ -95,5 +95,13 @@ spark-submit --master spark://masternode:7077 yourApp
 --num-executors : 익스큐터 개수
 --executor-memory : 각 익스큐터가 사용할 메모리
 --executor-cores : 얀에 요청할 코어 개수 
-
+스파크는 익스큐터 사이의 통신을 최소화할 수 있으므로 대개 고용량 서렂ㅇ의 익스큐터를 적은 개수로 실행하는 것이 더 나은 성능을 보인다.
+하지만 일부 클러스터는 익스큐터 사이즈의 최대 사이즈 제한이 있으므로(기본 8GB) 더 크게 설정하지는 않도록 해야 한다.
     
+### 아파치 메소스
+클러스터에서 분석 워크로드나 장시간 동작 서비스 모두 사용할 수 있게 해주는 범용 목적의 클러스터 매니저이다.
+
+```
+spark-submit --master mesos://masternode:5050 yourapp
+spark-submit --master mesos://zk://                         주키퍼를 써서 멀티 마스터모드에서 주키퍼가 마스터를 고르도록 설정
+```
