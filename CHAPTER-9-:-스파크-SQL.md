@@ -40,4 +40,23 @@ val sc = new SparkContext(...)
 val hiveCtx = new hiveContext(sc)
 ```
 
+### 기본 쿼리 예제
+* 테이블에 대한 쿼리를 만들려면 HiveContext나 SQLContext에서 sql()을 호출하면 된다.
+```
+var conf = new SparkConf(true).setAppName(getClass.getSimpleName)
+conf.set("spark.serializable", "org.apache.spark.seriallzer.Kryoserlallzer")
+var sc = new SparkContext(conf)
+var sqlContext = new HiveContext(sc)
+
+sqlContext.sql("SELECT * ...")
+```
+
+### 데이터 프레임
+* 데이터를 읽어 들이는 것과 쿼리를 실행하는 것은 모두 결과로 데이터프레임을 되돌려 준다.
+* 어떤 데이터프레임이든 임시 테이블로 등록하여 HiveContext.sql이나 SQLContext.sql로 질의를 날릴 수 있다.
+* 임시 테이블 등록이나 RDD 조작없이 직접 연산을 제공하는 여러개의 트랜스포메이션을 갖고 있다.
+  * show, select, filter, groupBy
+* 기본 타입뿐만 아니라 구조체 혹은 그 타입들의 배열도 담을 수 있으며 타입 정의에 하이브 QL문법을 사용한다.
+
+#### 데이터 프레임과 RDD 간의 변환
 
