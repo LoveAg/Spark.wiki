@@ -86,5 +86,41 @@ val topTweetText = topTweets.rdd().map(row => row.getString(0))
 * hiveCtx에 jsonFile()을 호출하여 불러오고 printSchema()로 스키마를 출력한다.
 
 ### RDD에서 가져오기
+* RDD로부터 데이터프레임을 만들어 낼 수 있다.
+
+```
+// 스칼라에서는 케이스 클래스의 RDD가 내부적으로 데이터 프레임으로 변환된다.
+case class HappyPerson(handle: String, favouriteBeverate: String)
+
+// HappyPerson을 하나 만들고 Scheme RDD로 변환한다.
+val happyPeopleRDD = sc.parallelize(List(HappyPerson("holden", "coffee")))
+
+// 내부적 변환이 발생한다. 즉, sqlCtx.createDataFrame(happyPeopleRDD)와 동일하다.
+happyPeopleRDD.registerTempTable("happy_people")
+```
+
+## JDBC/ODBC 서버
+* 스파크 SQL은 JDBC 기능을 제공하며 하이브의 hiveServer2와 연계된다.
+* 쓰리프트 통신 프로토콜을 사용하며 JDBC 서버는 스파크가 하이브 지원을 포함해서 빌드되어야 한다.
+
+* ODBC 드라이버는 심바에서 제작했으며 여러 스파크 벤더에서 내려받을 수 있다.
+
+### 비라인으로 작업하기
+* 비라인을 쓰면 테이블을 만들고 목록을 보고 쿼리를 날려 보는 하이브 QL 명령어들을 실행해 볼 수 있다.
+
+### 장시간 지속 테이블과 쿼리
+* JDBC 서버를 써서 여러 프로그램들 사이에서 캐시된 테이블을 공유할 수 있다.
+
+## 사용자 정의 함수
+
+### 스파크 SQL UDF
+* 쓰고 있는 프로그래밍 언어에서 함수만 전달해서 쉽게 UDF를 등록할 수 있는 내장 메소드를 지원한다.
+
+```
+hiveCtx.udf.register("strLenScala", (_:String).length)
+val tweetLength = hiveCtx.sql("SELECT strLenScala('tweet') FROM tweets LIMIT 10")
+```
+
+### 하이브 UDF
 
 
