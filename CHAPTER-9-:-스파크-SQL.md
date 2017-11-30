@@ -122,5 +122,17 @@ val tweetLength = hiveCtx.sql("SELECT strLenScala('tweet') FROM tweets LIMIT 10"
 ```
 
 ### 하이브 UDF
+기존의 하이브 UDF를 쓸 수 있으며 표준 하이브 UDF들은 자동으로 불러와 사용할 수 있다.
+직접 작성한 UDF는 UDF의 JAR파일을 애플리케이션에 포함하고 JDBC 서버를 쓴다면 그 파일들을 --jars 커맨드라인 플래그에 추가해 줄 수 있다.
+
+HiveContext에서만 사용이 가능하다.
+```
+hiveCtx.sql("CREATE TEMPORARY FUNCTIO name as class.function")
+```
+
+## 스파크 SQL 성능
+* 데이터를 캐싱할 때 메모리 기반 칼럼 지향 저장소를 쓰며 이는 더 적은 공간을 쓸 뿐만 아니라 이후의 쿼리들이 데이터의 일부만 사용한다면 데이터 읽기 연산을 최소화해준다.
+
+### 성능 최적화 옵션
 
 
